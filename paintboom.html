@@ -26,11 +26,12 @@
             width: 100%;
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 40px;
             pointer-events: none;
         }
 
-        .score {
+        .placar {
             font-family: monospace;
             font-size: 20px;
             font-weight: bold;
@@ -49,22 +50,72 @@
             color: #fff;
         }
 
-        #controls {
-            position: absolute;
-            bottom: 12px;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            pointer-events: none;
+        #timer {
+            font-family: monospace;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.55);
+            padding: 6px 22px;
+            border-radius: 8px;
+            letter-spacing: 2px;
+            min-width: 70px;
+            text-align: center;
         }
 
-        .ctrl {
+        #timer.urgente {
+            background: rgba(200, 50, 50, 0.85);
+            animation: piscar 0.5s infinite alternate;
+        }
+
+        @keyframes piscar {
+            from { opacity: 1; }
+            to { opacity: 0.5; }
+        }
+
+        #tela-fim {
+            display: none;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #tela-fim.visivel {
+            display: flex;
+        }
+
+        #tela-fim h1 {
             font-family: monospace;
-            font-size: 13px;
-            color: rgba(255,255,255,0.4);
-            text-align: center;
+            font-size: 48px;
+            color: #fff;
+        }
+
+        #tela-fim p {
+            font-family: monospace;
+            font-size: 22px;
+            color: #ccc;
+        }
+
+        #btn-reiniciar {
+            font-family: monospace;
+            font-size: 18px;
+            padding: 12px 36px;
+            border-radius: 8px;
+            border: 2px solid #fff;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+            pointer-events: all;
+        }
+
+        #btn-reiniciar:hover {
+            background: rgba(255,255,255,0.15);
         }
     </style>
 </head>
@@ -73,13 +124,15 @@
     <canvas></canvas>
 
     <div id="ui">
-        <div class="score" id="s1">🔵 P1: 0%</div>
-        <div class="score" id="s2">🟢 P2: 0%</div>
+        <div class="placar" id="s1">P1: 0%</div>
+        <div id="timer">45</div>
+        <div class="placar" id="s2">P2: 0%</div>
     </div>
 
-    <div id="controls">
-        <div class="ctrl">P1 — A/D mover · W pular</div>
-        <div class="ctrl">P2 — ←/→ mover · ↑ pular</div>
+    <div id="tela-fim">
+        <h1 id="titulo-fim">Fim de Jogo</h1>
+        <p id="resultado-fim"></p>
+        <button id="btn-reiniciar" onclick="reiniciarJogo()">Jogar Novamente</button>
     </div>
 
     <script src="script.js"></script>
