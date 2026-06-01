@@ -1,3 +1,4 @@
+// PaintBoom
 const tela = document.querySelector("canvas");
 const c = tela.getContext("2d");
 
